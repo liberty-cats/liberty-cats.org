@@ -139,13 +139,23 @@ h1{font-size:clamp(1.6rem,4.2vw,2.5rem)}
 @media (prefers-reduced-motion:reduce){.polaroid{transition:none}.polaroid:hover,.polaroid:focus-within{transform:none}}
 
 /* première collecte */
-.collecte{max-width:1100px;margin:0 auto 3rem;text-align:center}
+.collecte{background:color-mix(in srgb,var(--sauge-90) 45%,var(--creme));border-top:4px solid var(--ocre-70);border-bottom:1px solid var(--sauge-90);padding:2.25rem 0 2.5rem;margin:0 0 3rem;text-align:center}
 .collecte h2{font-size:clamp(1.7rem,4vw,2.2rem)}
-.collecte .chiffre{margin:.3rem auto 0;max-width:46em;color:var(--gris)}
+.collecte .chiffre{margin:.3rem auto 0;max-width:46em;color:var(--sauge-30)}
 .collecte .chiffre strong{color:var(--ocre-40);font-family:"Fredoka","Luciole",sans-serif;font-size:1.35em}
 .photos{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.5rem,1.5vw,1rem)}
 .photos img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:6px;box-shadow:var(--ombre)}
 @media (max-width:640px){.photos{grid-template-columns:repeat(2,1fr)}}
+
+.photos a{display:block;border-radius:6px;cursor:zoom-in}
+.photos img{transition:transform .2s ease,box-shadow .2s ease}
+.photos a:hover img,.photos a:focus-visible img{transform:scale(1.03);box-shadow:var(--ombre-haute)}
+.visionneuse{border:0;padding:0;background:transparent;max-width:min(94vw,1600px);max-height:92vh;overflow:visible}
+.visionneuse::backdrop{background:rgba(12,32,11,.85)}
+.visionneuse img{display:block;max-width:min(94vw,1600px);max-height:86vh;width:auto;height:auto;border-radius:6px;box-shadow:var(--ombre-haute);cursor:zoom-out}
+.visionneuse p{margin:.6rem 0 0;color:var(--creme-95);text-align:center;font-size:.95rem}
+.visionneuse .fermer{position:absolute;top:-.9rem;right:-.9rem;width:2.4rem;height:2.4rem;border-radius:50%;border:2px solid var(--blanc);background:var(--sauge-20);color:var(--blanc);font:700 1.3rem/1 "Luciole",sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.photos img{transition:none}.photos a:hover img{transform:none}}
 
 /* informations légales */
 .infos{background:var(--blanc);border-top:4px solid var(--ocre-70);padding:2.5rem 0}
@@ -228,16 +238,23 @@ footer p{margin:.25rem 0}
     </ul>
   </section>
 
-  <section class="collecte wrap" aria-labelledby="t-collecte">
+  <section class="collecte" aria-labelledby="t-collecte">
+   <div class="wrap">
     <h2 id="t-collecte"><span lang="fr">Notre première collecte</span><span lang="en">Our first collection drive</span></h2>
     <p class="chiffre" lang="fr">Le 10 octobre 2026, à l'Auchan de Bias (Villeneuve-sur-Lot) : <strong>671 articles</strong> collectés pour les chats, dont 532 pâtées et 81 sacs de croquettes.</p>
     <p class="chiffre" lang="en">On 10 October 2026, at the Auchan store in Bias (Villeneuve-sur-Lot): <strong>671 items</strong> collected for the cats, including 532 wet food portions and 81 bags of kibble.</p>
     <ul class="photos">
-      <li><img src="assets/img/collecte/benevoles-caddies.webp" width="640" height="640" loading="lazy" alt="Deux bénévoles devant leurs caddies remplis de dons à l'Auchan de Bias"></li>
-      <li><img src="assets/img/collecte/vue-ensemble.webp" width="640" height="640" loading="lazy" alt="Une bénévole range les dons dans une rangée de caddies, à l'entrée du magasin"></li>
-      <li><img src="assets/img/collecte/caddie.webp" width="640" height="640" loading="lazy" alt="Un caddie rempli de sacs de croquettes et de pâtées"></li>
-      <li><img src="assets/img/collecte/coffre.webp" width="640" height="640" loading="lazy" alt="Le coffre d'une voiture chargé des dons de la collecte"></li>
+      <li><a class="zoom" href="assets/img/collecte/grand/benevoles-caddies.webp"><img src="assets/img/collecte/benevoles-caddies.webp" width="640" height="640" loading="lazy" alt="Deux bénévoles devant leurs caddies remplis de dons à l'Auchan de Bias"></a></li>
+      <li><a class="zoom" href="assets/img/collecte/grand/vue-ensemble.webp"><img src="assets/img/collecte/vue-ensemble.webp" width="640" height="640" loading="lazy" alt="Une bénévole range les dons dans une rangée de caddies, à l'entrée du magasin"></a></li>
+      <li><a class="zoom" href="assets/img/collecte/grand/caddie.webp"><img src="assets/img/collecte/caddie.webp" width="640" height="640" loading="lazy" alt="Un caddie rempli de sacs de croquettes et de pâtées"></a></li>
+      <li><a class="zoom" href="assets/img/collecte/grand/coffre.webp"><img src="assets/img/collecte/coffre.webp" width="640" height="640" loading="lazy" alt="Le coffre d'une voiture chargé des dons de la collecte"></a></li>
     </ul>
+  <dialog class="visionneuse" aria-label="Photo agrandie">
+    <button type="button" class="fermer" aria-label="Fermer">×</button>
+    <img src="" alt="">
+    <p></p>
+  </dialog>
+   </div>
   </section>
 
   <section class="presentation wrap" aria-labelledby="t-asso">
@@ -311,6 +328,20 @@ footer p{margin:.25rem 0}
   var nav=(navigator.language||'fr').slice(0,2);
   set(p==='en'||p==='fr' ? p : (s || (nav==='fr' ? 'fr' : 'en')));
   btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.lang);});});
+})();
+</script>
+<script>
+(function(){
+  var d=document.querySelector('.visionneuse'); if(!d||!d.showModal) return;
+  var im=d.querySelector('img'), lg=d.querySelector('p');
+  document.querySelectorAll('.photos a.zoom').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault(); var t=a.querySelector('img');
+      im.src=a.getAttribute('href'); im.alt=t.alt; lg.textContent=t.alt; d.showModal();
+    });
+  });
+  d.addEventListener('click',function(){ d.close(); });
+  d.addEventListener('close',function(){ im.src=''; });
 })();
 </script>
 </body>
