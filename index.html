@@ -94,33 +94,36 @@ html[lang="fr"] [lang="en"]:not(html){display:none}
 html[lang="en"] [lang="fr"]:not(html){display:none}
 
 /* bandeau travaux */
-.travaux{background:repeating-linear-gradient(-45deg,var(--ocre-70) 0 22px,var(--sauge-20) 22px 44px);padding:.45rem 0}
-.travaux p{margin:0 auto;max-width:max-content;background:var(--ocre-90);color:var(--sauge-10);font-weight:700;letter-spacing:.02em;padding:.45rem 1.1rem;border-radius:999px;box-shadow:var(--ombre);text-align:center}
+.travaux{background:repeating-linear-gradient(-45deg,var(--ocre-70) 0 18px,var(--sauge-20) 18px 36px);padding:.3rem 0}
+.travaux p{margin:0 auto;max-width:max-content;background:var(--ocre-90);color:var(--sauge-10);font-weight:700;font-size:.9rem;letter-spacing:.02em;padding:.25rem 1rem;border-radius:999px;box-shadow:var(--ombre);text-align:center}
 
-/* barre */
-.barre{display:flex;justify-content:flex-end;padding-top:1rem}
 .langue{display:inline-flex;border:2px solid var(--sauge-40);border-radius:999px;overflow:hidden;background:var(--blanc)}
 .langue button{font:700 .9rem "Luciole",sans-serif;border:0;background:transparent;color:var(--sauge-40);padding:.35rem .9rem;cursor:pointer}
 .langue button[aria-pressed="true"]{background:var(--sauge-40);color:var(--blanc)}
 
-/* en-tête */
-header.tete{text-align:center;padding:1.5rem 0 2.5rem}
-.logo{width:clamp(140px,22vw,210px);height:auto;filter:drop-shadow(0 6px 14px rgba(33,26,16,.18))}
-h1{font-size:clamp(2.4rem,6vw,3.6rem);margin-top:.6rem}
-.sous-titre{font-weight:700;color:var(--ocre-40);font-size:1.15rem;margin:.3rem 0 0}
-.accroche{color:var(--gris);margin:.2rem 0 0}
-.filet{width:120px;height:4px;background:var(--ocre-70);border:0;border-radius:2px;margin:1.6rem auto 0}
+/* en-tête : bandeau horizontal */
+header.tete{background:var(--blanc);border-bottom:4px solid var(--ocre-70);box-shadow:var(--ombre)}
+.tete .wrap{display:flex;align-items:center;gap:clamp(.75rem,2.5vw,1.5rem);padding-block:.75rem}
+.logo{flex:none;width:clamp(64px,10vw,96px);height:auto;filter:drop-shadow(0 3px 8px rgba(33,26,16,.18))}
+.titres{flex:1;min-width:0}
+h1{font-size:clamp(1.6rem,4.2vw,2.5rem)}
+.sous-titre{font-weight:700;color:var(--ocre-40);font-size:clamp(.95rem,2vw,1.1rem);margin:.1rem 0 0}
+.accroche{color:var(--gris);margin:.05rem 0 0;font-size:clamp(.85rem,1.8vw,1rem)}
+.tete .langue{flex:none;align-self:flex-start;margin-top:.25rem}
+@media (max-width:480px){.tete .wrap{position:relative;align-items:flex-start}.tete .langue{position:absolute;top:.6rem;right:1.25rem;margin:0}.tete .langue button{padding:.25rem .6rem;font-size:.8rem}.titres{padding-right:5.5rem}.travaux p{font-size:.78rem;padding:.2rem .7rem}}
 
 /* présentation */
 .presentation{max-width:760px;margin:0 auto 3rem;text-align:center}
+.presentation h2{font-size:clamp(1.7rem,4vw,2.2rem)}
 .presentation p{margin:.6rem 0}
 .missions{list-style:none;padding:0;margin:1.2rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
 .missions li{background:var(--blanc);border:1px solid var(--sauge-90);color:var(--sauge-30);padding:.35rem .85rem;border-radius:999px;font-size:.95rem}
 
 /* équipe – polaroïds */
 .equipe h2,.infos h2{font-size:clamp(1.7rem,4vw,2.2rem);text-align:center}
-.equipe .intro{text-align:center;color:var(--gris);margin:.4rem 0 2rem}
-.polaroids{list-style:none;margin:0;padding:1rem 0 3rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,40vw),1fr));gap:2.4rem clamp(1rem,3vw,1.8rem);align-items:start}
+.equipe{padding-top:1.25rem}
+.equipe .intro{text-align:center;color:var(--gris);margin:.2rem 0 .75rem}
+.polaroids{list-style:none;margin:0;padding:1rem 0 2.5rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,40vw),1fr));gap:2.4rem clamp(1rem,3vw,1.8rem);align-items:start}
 .polaroid{background:var(--blanc);padding:.75rem .75rem 1rem;border-radius:3px;box-shadow:var(--ombre);transform:rotate(var(--r,0deg));transition:transform .25s ease,box-shadow .25s ease;position:relative}
 .polaroid::before{content:"";position:absolute;top:-12px;left:50%;width:74px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(215,162,69,.55);border-radius:2px}
 .polaroid:hover,.polaroid:focus-within{transform:rotate(0deg) translateY(-8px) scale(1.03);box-shadow:var(--ombre-haute);z-index:2}
@@ -151,35 +154,23 @@ footer p{margin:.25rem 0}
   <p lang="en">🚧 Website under construction — our site is on its way, please come back soon!</p>
 </div>
 
-<div class="wrap barre">
+<header class="tete">
+ <div class="wrap">
+  <img class="logo" src="assets/img/logo.svg" width="96" height="96" alt="Logo de Liberty Cats – Chats Libres Action 47">
+  <div class="titres">
+   <h1>Liberty Cats</h1>
+   <p class="sous-titre">Chats Libres Action 47</p>
+   <p class="accroche" lang="fr">Protection des chats libres en Lot-et-Garonne</p>
+   <p class="accroche" lang="en">Protecting free-roaming cats in Lot-et-Garonne, France</p>
+  </div>
   <div class="langue" role="group" aria-label="Langue / Language">
     <button type="button" data-lang="fr" aria-pressed="true">FR</button>
     <button type="button" data-lang="en" aria-pressed="false">EN</button>
   </div>
-</div>
-
-<header class="tete wrap">
-  <img class="logo" src="assets/img/logo.svg" width="210" height="210" alt="Logo de Liberty Cats – Chats Libres Action 47">
-  <h1>Liberty Cats</h1>
-  <p class="sous-titre">Chats Libres Action 47</p>
-  <p class="accroche" lang="fr">Protection des chats libres en Lot-et-Garonne</p>
-  <p class="accroche" lang="en">Protecting free-roaming cats in Lot-et-Garonne, France</p>
-  <hr class="filet">
+ </div>
 </header>
 
 <main>
-  <section class="presentation wrap" aria-labelledby="t-asso">
-    <h2 id="t-asso" class="sr" lang="fr">L'association</h2>
-    <h2 class="sr" lang="en">About us</h2>
-    <p lang="fr"><strong>Chats Libres Action 47 – Liberty Cats</strong> est une association loi 1901, déclarée en sous-préfecture et basée à Villeneuve-sur-Lot. Ses bénévoles agissent pour les chats errants et libres du Lot-et-Garonne.</p>
-    <p lang="en"><strong>Chats Libres Action 47 – Liberty Cats</strong> is a French non-profit association (loi 1901), registered with the sub-prefecture and based in Villeneuve-sur-Lot. Its volunteers work for stray and free-roaming cats across Lot-et-Garonne.</p>
-    <ul class="missions" lang="fr">
-      <li>Stériliser</li><li>Identifier</li><li>Nourrir</li><li>Protéger</li><li>Lutter contre la maltraitance</li><li>Aider les propriétaires</li><li>Sensibiliser</li>
-    </ul>
-    <ul class="missions" lang="en">
-      <li>Neutering</li><li>Identification</li><li>Feeding</li><li>Protection</li><li>Fighting animal cruelty</li><li>Helping owners</li><li>Raising awareness</li>
-    </ul>
-  </section>
 
   <section class="equipe wrap" aria-labelledby="t-equipe">
     <h2 id="t-equipe"><span lang="fr">L'équipe</span><span lang="en">Our team</span></h2>
@@ -221,6 +212,18 @@ footer p{margin:.25rem 0}
         <h3>Frédéric Hauguel</h3>
         <p>Webmaster</p>
       </li>
+    </ul>
+  </section>
+
+  <section class="presentation wrap" aria-labelledby="t-asso">
+    <h2 id="t-asso"><span lang="fr">L'association</span><span lang="en">About us</span></h2>
+    <p lang="fr"><strong>Chats Libres Action 47 – Liberty Cats</strong> est une association loi 1901, déclarée en sous-préfecture et basée à Villeneuve-sur-Lot. Ses bénévoles agissent pour les chats errants et libres du Lot-et-Garonne.</p>
+    <p lang="en"><strong>Chats Libres Action 47 – Liberty Cats</strong> is a French non-profit association (loi 1901), registered with the sub-prefecture and based in Villeneuve-sur-Lot. Its volunteers work for stray and free-roaming cats across Lot-et-Garonne.</p>
+    <ul class="missions" lang="fr">
+      <li>Stériliser</li><li>Identifier</li><li>Nourrir</li><li>Protéger</li><li>Lutter contre la maltraitance</li><li>Aider les propriétaires</li><li>Sensibiliser</li>
+    </ul>
+    <ul class="missions" lang="en">
+      <li>Neutering</li><li>Identification</li><li>Feeding</li><li>Protection</li><li>Fighting animal cruelty</li><li>Helping owners</li><li>Raising awareness</li>
     </ul>
   </section>
 
