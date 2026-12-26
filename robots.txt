@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://liberty-cats.org/sitemap.xml
