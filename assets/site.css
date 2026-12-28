@@ -286,8 +286,6 @@ header.tete{border-bottom:0;position:relative;z-index:20}
 }
 @media (pointer:coarse){footer a{display:inline-block;padding-block:.8rem;margin-block:-.4rem}}
 @media (min-width:761px) and (max-width:940px){.menu a{padding-inline:.5rem;font-size:.95rem}}
-.pret{margin:1.2rem 0;padding:1.2rem 1.3rem;border-radius:14px;background:var(--sauge-30);color:var(--blanc);box-shadow:var(--ombre)}
-.pret[hidden]{display:none}.pret h2{margin:0 0 .4rem;color:var(--ocre-90);font-size:1.4rem}.pret p{margin:0}.pret .boutons{margin-top:.9rem}
 .carte-mini{display:block;width:min(100%,360px);margin-inline:auto}.carte-mini svg{display:block;width:100%;height:auto;overflow:visible;transition:transform .3s ease}
 .carte-mini:hover svg{transform:scale(1.03)}.carte-mini path{fill:#B9C594;stroke:var(--creme-95);stroke-width:4;stroke-linejoin:round}.carte-mini .agi{fill:var(--ocre-70)}.carte-mini .patte{fill:var(--sauge-20);stroke:none}.carte-mini .ombre-carte{fill:var(--sauge-30);stroke:none}
 .trois{grid-template-columns:repeat(3,minmax(0,1fr))}.trois li{display:flex;flex-direction:column}.trois .boutons{margin-top:auto;padding-top:1rem}
@@ -299,9 +297,26 @@ header.tete{border-bottom:0;position:relative;z-index:20}
 @media (max-width:1000px){.trois{grid-template-columns:minmax(0,1fr)}}
 h1{word-spacing:.1em}
 .centre>.wrap>.boutons{justify-content:center;max-width:none;margin-top:1.8rem}
-.pret .modele{margin:.9rem 0 0;padding:.9rem 1rem;border-radius:10px;background:var(--blanc);color:var(--texte);white-space:pre-line;line-height:1.55}
-.pret .bouton{flex-wrap:nowrap;justify-content:center}.trois li h3{text-align:left}
+.trois li h3{text-align:left}
 @media (max-width:760px){.quatre.trois li{display:flex;align-items:stretch}.quatre.trois .medaillon{align-self:flex-start;margin:0 0 .6rem}.quatre.trois h3,.quatre.trois p{text-align:left}}
+/* formulaire de contact */
+.contact .duo{align-items:start;margin-top:1.4rem;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.contact .image{display:grid;justify-items:center;gap:.6rem}.contact .image .contacts{width:100%}.contact .enveloppe{width:min(60%,210px)}
+.formulaire{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 1.2rem;padding:1.6rem 1.5rem;background:var(--blanc);border:1px solid var(--sauge-90);border-radius:14px;box-shadow:var(--ombre)}
+.formulaire p{margin:0;max-width:none}.formulaire .large,.formulaire noscript{grid-column:1/-1}
+.formulaire label{display:block;margin-bottom:.35rem;font-weight:700;color:var(--sauge-30)}.formulaire small{font-weight:400;font-size:.9rem;color:var(--gris)}
+.formulaire input,.formulaire select,.formulaire textarea{box-sizing:border-box;width:100%;min-height:50px;padding:.65rem .85rem;border:2px solid #7C8763;border-radius:10px;background:var(--blanc);color:var(--texte);font:1rem/1.4 "Luciole",sans-serif}
+.formulaire textarea{display:block;resize:vertical;min-height:9rem}.formulaire select{cursor:pointer}
+.formulaire :is(input,select,textarea):focus-visible{outline:3px solid var(--ocre-70);outline-offset:1px;border-color:var(--sauge-30)}
+.conseil{display:block;margin-bottom:.5rem;padding:.6rem .85rem;border-radius:10px;background:var(--sauge-90);color:var(--sauge-10)}.conseil:empty,.robot:empty,.retour:empty{display:none}
+.joindre{position:relative}.titre-photos{font-weight:700;color:var(--sauge-30)}.limites{margin:.3rem 0 .8rem;padding-left:1.2rem;font-size:1rem}.limites li{margin:.15rem 0;max-width:none}
+.formulaire #f-photos{position:absolute;width:1px;height:1px;min-height:0;padding:0;opacity:0;overflow:hidden}.formulaire label.bouton{display:inline-flex;margin:0;min-height:50px;cursor:pointer}#f-photos:focus-visible+label{outline:3px solid var(--ocre-70);outline-offset:2px}
+.vignettes{list-style:none;margin:.9rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.8rem}.vignettes:empty,.avis:empty{display:none}.vignettes li{position:relative;margin:0}.vignettes img{display:block;width:92px;height:92px;object-fit:cover;border-radius:10px;border:2px solid var(--sauge-90)}
+.vignettes button{position:absolute;top:-10px;right:-10px;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}.vignettes button::before{content:"×";display:grid;place-items:center;width:28px;height:28px;margin:auto;border-radius:50%;background:var(--sauge-30);color:var(--blanc);font:700 1.2rem/1 "Luciole",sans-serif}
+.formulaire .avis{margin-top:.8rem;padding:.6rem .85rem;border-radius:10px;background:var(--ocre-90);color:var(--sauge-10);overflow-wrap:anywhere}
+.piege{position:absolute;left:-9999px}.formulaire button[disabled]{opacity:.6;cursor:progress}
+.retour{padding:1rem 1.1rem;border-radius:10px;background:var(--sauge-30);color:var(--blanc);font-weight:700}.retour.rate{background:var(--ocre-90);color:var(--sauge-10)}.retour .bouton{display:flex;width:fit-content;margin-top:.8rem}
+@media (max-width:900px){.contact .duo{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.formulaire{grid-template-columns:minmax(0,1fr);padding:1.2rem 1rem}}
 /* page des dons */
 .exemple{margin:0;padding:1.4rem 1.5rem;background:var(--blanc);border:1px solid var(--sauge-90);border-radius:14px;box-shadow:var(--ombre);width:min(100%,430px)}
 .exemple figcaption{font:700 1.15rem/1.2 "Fredoka","Luciole",sans-serif;color:var(--sauge-20);margin-bottom:.6rem}

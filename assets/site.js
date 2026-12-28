@@ -34,17 +34,53 @@ if(/[?&]lang=en\b/.test(location.search)&&document.documentElement.lang==='fr'){
   window.addEventListener('pageshow',function(){ etat(false); });
 })();
 
-/* page contact : message déjà commencé, selon la commune ou le sujet choisis */
+/* page contact : le sujet et la commune sont déjà choisis si on vient d'un bouton ou de la carte ; envoi sans quitter la page */
 (function(){
-  var z=document.querySelector('.pret'); if(!z) return;
-  var q=new URLSearchParams(location.search), T=JSON.parse(z.dataset.t), com=q.get('commune'), pour=q.get('pour');
-  if(T.communes.indexOf(com)<0) com=''; if(!T.sujets[pour]) pour=com?'aide':''; if(!pour) return;
-  var u=T.sujets[pour], m=document.querySelector('.contacts a[href^="mailto:"]'); if(!m) return;
-  z.querySelector('h2').textContent=u[0]+(com?' – '+com:'');
-  z.querySelector('a').href=m.getAttribute('href').split('?')[0]+'?subject='+encodeURIComponent('Liberty Cats – '+u[1]+(com?' – '+com:''))+'&body='+encodeURIComponent(u[2].split('|').join(String.fromCharCode(13,10)).replace('{c}',com));
-  var x=u[2].split('|').join(String.fromCharCode(10)).replace('{c}',com), k=z.querySelector('button'); z.querySelector('.modele').textContent=x;
-  k.addEventListener('click',function(){ if(navigator.clipboard) navigator.clipboard.writeText(x).then(function(){ k.querySelector('span').textContent=k.dataset.fait; }); });
-  z.hidden=false;
+  var f=document.querySelector('.formulaire'); if(!f) return;
+  var T=JSON.parse(f.dataset.t), q=new URLSearchParams(location.search), e=f.elements, com=q.get('commune'), pour=q.get('pour'), r=f.querySelector('.retour'), b=f.querySelector('button[type=submit]'), mot=b.querySelector('span'), envoyer=mot.textContent, jeton=null;
+  if(T.communes.indexOf(com)>=0){ e.commune.value=com; if(!pour) pour='aide'; }
+  if(pour&&pour in T.conseils) e.sujet.value=pour;
+  function conseil(){ f.querySelector('.conseil').textContent=T.conseils[e.sujet.value]||''; }
+  e.sujet.addEventListener('change',conseil); conseil(); window.addEventListener('pageshow',conseil);
+  /* l'anti-robot n'est chargé que si l'on commence à écrire */
+  f.addEventListener('focusin',function(){
+    if(!f.dataset.cle||document.getElementById('anti-robot')) return;
+    window.robotPret=function(){ jeton=turnstile.render(f.querySelector('.robot'),{sitekey:f.dataset.cle,appearance:'interaction-only',size:'flexible',language:document.documentElement.lang==='eo'?'auto':document.documentElement.lang}); };
+    var s=document.createElement('script'); s.id='anti-robot'; s.async=true; s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=robotPret'; document.head.appendChild(s);
+  });
+  /* photos : réduites sur l'appareil du visiteur (1600 px, JPEG), ce qui retire aussi le lieu caché dans le fichier */
+  var photos=[], suite=Promise.resolve(), choix=document.getElementById('f-photos'), avis=f.querySelector('.avis'), vues=f.querySelector('.vignettes');
+  function allege(o){ return new Promise(function(oui,non){
+    var u=URL.createObjectURL(o), i=new Image(); i.onerror=function(){ URL.revokeObjectURL(u); non(); };
+    i.onload=function(){ var cote=1600, qualite=.8, x;
+      do{ var k=Math.min(1,cote/Math.max(i.naturalWidth,i.naturalHeight)), z=document.createElement('canvas'), g; z.width=Math.max(1,Math.round(i.naturalWidth*k)); z.height=Math.max(1,Math.round(i.naturalHeight*k));
+        g=z.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,z.width,z.height); g.drawImage(i,0,0,z.width,z.height); x=z.toDataURL('image/jpeg',qualite); cote*=.8; qualite=Math.max(.6,qualite-.1);
+      } while(x.length>5.5e5&&cote>400);
+      URL.revokeObjectURL(u); x.indexOf('data:image/jpeg;base64,/9j/')===0?oui(x):non(); }; i.src=u; }); }
+  function montre(){ vues.textContent=''; photos.forEach(function(p,n){ var l=document.createElement('li'), i=new Image(), s=document.createElement('button'); i.src=p; i.alt=''; s.type='button'; s.setAttribute('aria-label',T.retirer+' '+(n+1)); s.addEventListener('click',function(){ photos.splice(photos.indexOf(p),1); avis.textContent=''; montre(); choix.focus(); }); l.appendChild(i); l.appendChild(s); vues.appendChild(l); }); }
+  choix.addEventListener('change',function(){
+    var l=[].slice.call(choix.files), dits=[]; choix.value=''; if(!l.length) return;
+    suite=suite.then(function(){ avis.textContent=T.prepare; });
+    l.forEach(function(o){ suite=suite.then(function(){
+      if(photos.length>=5){ if(dits.indexOf(T.trop)<0) dits.push(T.trop); return; }
+      if(o.size>20*1024*1024){ dits.push(T.lourd+' '+o.name); return; }
+      return allege(o).then(function(x){ photos.push(x); montre(); },function(){ dits.push(T.illisible+' '+o.name); }); }); });
+    suite=suite.then(function(){ avis.textContent=dits.join(' '); });
+  });
+  function dit(x,rate){ r.classList.toggle('rate',!!rate); r.textContent=x+(rate&&photos.length?' '+T.joindre:''); if(rate){
+      var m=document.querySelector('.contacts a[href^="mailto:"]'), a=document.createElement('a'), nl=String.fromCharCode(13,10); a.className='bouton'; a.textContent=T.mail;
+      a.href=(m?m.getAttribute('href').split('?')[0]:'mailto:')+'?subject='+encodeURIComponent(e.sujet.options[e.sujet.selectedIndex].text+(e.commune.value?' – '+e.commune.value:''))+'&body='+encodeURIComponent(e.message.value+nl+nl+e.nom.value+(e.telephone.value?nl+e.telephone.value:'')); r.appendChild(a); }
+    r.focus({preventScroll:true}); r.scrollIntoView({block:'nearest'}); }
+  f.addEventListener('submit',function(x){
+    x.preventDefault(); if(b.disabled) return; r.textContent='';
+    var d={langue:document.documentElement.lang}; ['sujet','nom','commune','courriel','telephone','message','site'].forEach(function(n){ d[n]=e[n].value.trim(); });
+    if(jeton!==null&&window.turnstile) d.jeton=turnstile.getResponse(jeton)||'';
+    b.disabled=true; mot.textContent=T.envoi; var stop=new AbortController(), t;
+    suite.then(function(){ d.photos=photos.map(function(p){ return p.slice(23); }); t=setTimeout(function(){ stop.abort(); },photos.length?90000:20000); return fetch(f.getAttribute('action'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),signal:stop.signal}); })
+      .then(function(a){ return a.json(); }).then(function(a){ if(!a.ok) throw 0; f.reset(); photos=[]; montre(); avis.textContent=''; conseil(); dit(T.ok); })
+      .catch(function(){ dit(T.non,true); })
+      .then(function(){ clearTimeout(t); b.disabled=false; mot.textContent=envoyer; if(jeton!==null&&window.turnstile) turnstile.reset(jeton); });
+  });
 })();
 /* carte du réseau : infobulles, traces de pattes, visite des 19 communes */
 (function(){
