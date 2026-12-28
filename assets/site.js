@@ -34,11 +34,24 @@ if(/[?&]lang=en\b/.test(location.search)&&document.documentElement.lang==='fr'){
   window.addEventListener('pageshow',function(){ etat(false); });
 })();
 
+/* page contact : message déjà commencé, selon la commune ou le sujet choisis */
+(function(){
+  var z=document.querySelector('.pret'); if(!z) return;
+  var q=new URLSearchParams(location.search), T=JSON.parse(z.dataset.t), com=q.get('commune'), pour=q.get('pour');
+  if(T.communes.indexOf(com)<0) com=''; if(!T.sujets[pour]) pour=com?'aide':''; if(!pour) return;
+  var u=T.sujets[pour], m=document.querySelector('.contacts a[href^="mailto:"]'); if(!m) return;
+  z.querySelector('h2').textContent=u[0]+(com?' – '+com:'');
+  z.querySelector('a').href=m.getAttribute('href').split('?')[0]+'?subject='+encodeURIComponent('Liberty Cats – '+u[1]+(com?' – '+com:''))+'&body='+encodeURIComponent(u[2].split('|').join(String.fromCharCode(13,10)).replace('{c}',com));
+  var x=u[2].split('|').join(String.fromCharCode(10)).replace('{c}',com), k=z.querySelector('button'); z.querySelector('.modele').textContent=x;
+  k.addEventListener('click',function(){ if(navigator.clipboard) navigator.clipboard.writeText(x).then(function(){ k.querySelector('span').textContent=k.dataset.fait; }); });
+  z.hidden=false;
+})();
 /* carte du réseau : infobulles, traces de pattes, visite des 19 communes */
 (function(){
   var c=document.querySelector('.carte'); if(!c) return;
   var svg=c.querySelector('.plan'), b=c.querySelector('.bulle'), piste=c.querySelector('.piste'), g=[].slice.call(c.querySelectorAll('.commune')), v=document.querySelector('.visite');
-  var W=svg.viewBox.baseVal.width, H=svg.viewBox.baseVal.height, d=g[0], cours=null, minuterie=null, NS='http://www.w3.org/2000/svg';
+  var W=svg.viewBox.baseVal.width, H=svg.viewBox.baseVal.height, d=g[0], cours=null, minuterie=null, doigt=false, attente=null, NS='http://www.w3.org/2000/svg';
+  c.addEventListener('pointerdown',function(x){ doigt=x.pointerType!=='mouse'; b.classList.toggle('tactile',doigt); },true);
   function xy(e){ return [+e.dataset.x,+e.dataset.y]; }
   function traces(e){
     piste.textContent=''; if(e===d) return;
@@ -51,18 +64,25 @@ if(/[?&]lang=en\b/.test(location.search)&&document.documentElement.lang==='fr'){
   }
   function montre(e){
     if(cours===e) return; if(cours) cours.classList.remove('vue'); cours=e; e.classList.add('vue'); c.querySelector('.cerne').setAttribute('d',e.querySelector('path').getAttribute('d'));
-    b.innerHTML=''; var t=document.createElement('strong'); t.textContent=e.dataset.nom; b.appendChild(t); b.appendChild(document.createTextNode(e.dataset.texte)); b.hidden=false;
-    var r=svg.getBoundingClientRect(), k=r.width/W, x=xy(e)[0]*k, y=xy(e)[1]*k, w=b.offsetWidth/2, m=Math.min(Math.max(x,w),r.width-w);
-    b.style.left=m+'px'; b.style.top=y+'px'; b.style.setProperty('--p',(x-m+w)+'px'); b.classList.toggle('dessous',y<b.offsetHeight+30); traces(e);
+    b.innerHTML=''; var t=document.createElement('strong'); t.textContent=e.dataset.nom; b.appendChild(t); b.appendChild(document.createTextNode(e.dataset.texte)); var o=document.createElement('a'); o.href=e.getAttribute('href'); o.textContent=c.dataset.ecrire+' →'; o.tabIndex=-1; b.appendChild(o); b.hidden=false;
+    var r=svg.getBoundingClientRect(), k=r.width/W, x=xy(e)[0]*k, y=xy(e)[1]*k, q=e.querySelector('path').getBBox(), haut=q.y*k, bas=(q.y+q.height)*k, h=b.offsetHeight+15, tete=document.querySelector('.tete'), libre=r.top+haut-(tete?Math.max(0,tete.getBoundingClientRect().bottom):0), sous=innerHeight-r.top-bas, dessous=libre<h&&sous>libre, w=b.offsetWidth/2, m=Math.min(Math.max(x,w),r.width-w);
+    b.style.left=m+'px'; b.style.top=(dessous?bas:haut)+'px'; b.style.setProperty('--p',(x-m+w)+'px'); b.classList.toggle('dessous',dessous); b.classList.remove('gauche','droite');
+    if(Math.max(libre,sous)<h){   /* ni au-dessus ni au-dessous : on se met à côté */
+      var g0=q.x*k, d0=(q.x+q.width)*k, l=2*w+15, cote=r.left+g0>=l?'gauche':(innerWidth-r.left-d0>=l?'droite':'');
+      if(cote){ var hy=b.offsetHeight/2, mi=Math.min(Math.max(y,-r.top+(tete?Math.max(0,tete.getBoundingClientRect().bottom):0)+hy+8),innerHeight-r.top-hy-8); b.classList.remove('dessous'); b.classList.add(cote); b.style.top=mi+'px'; b.style.left=(cote==='gauche'?g0:d0)+'px'; }
+    } traces(e);
   }
   function cache(){ if(cours) cours.classList.remove('vue'); cours=null; b.hidden=true; c.querySelector('.cerne').setAttribute('d',''); piste.textContent=''; }
   function arrete(){ if(!minuterie) return; clearTimeout(minuterie); minuterie=null; v.querySelector('span').textContent=v.dataset.aller; v.setAttribute('aria-pressed','false'); }
   g.forEach(function(e){
-    e.addEventListener('pointerenter',function(x){ if(x.pointerType==='mouse'){ arrete(); montre(e); } });
-    e.addEventListener('click',function(){ arrete(); montre(e); });
+    e.addEventListener('pointerenter',function(x){ if(x.pointerType!=='mouse') return; clearTimeout(attente); if(cours===e) return; if(!cours||minuterie){ arrete(); montre(e); } else attente=setTimeout(function(){ montre(e); },260); });
+    e.addEventListener('click',function(x){ arrete(); if(x.detail&&doigt&&cours!==e){ x.preventDefault(); montre(e); } });
     e.addEventListener('focus',function(){ if(e.matches(':focus-visible')){ arrete(); montre(e); } });
   });
-  svg.addEventListener('pointerleave',function(x){ if(x.pointerType==='mouse'&&!minuterie) cache(); });
+  /* la souris a le temps d'aller jusqu'à l'infobulle, même en passant sur une commune voisine */
+  b.addEventListener('pointerenter',function(){ clearTimeout(attente); });
+  c.addEventListener('pointerleave',function(x){ if(x.pointerType==='mouse'&&!minuterie){ clearTimeout(attente); attente=setTimeout(cache,350); } });
+  svg.addEventListener('pointerout',function(x){ if(x.pointerType==='mouse'&&!minuterie&&!(x.relatedTarget&&x.relatedTarget.closest&&x.relatedTarget.closest('.commune,.bulle'))){ clearTimeout(attente); attente=setTimeout(cache,500); } });
   document.addEventListener('click',function(e){ if(!c.contains(e.target)&&!(v&&v.contains(e.target))&&!minuterie) cache(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ arrete(); cache(); } });
   c.addEventListener('focusout',function(e){ if(!minuterie&&!(e.relatedTarget&&c.contains(e.relatedTarget))) cache(); });

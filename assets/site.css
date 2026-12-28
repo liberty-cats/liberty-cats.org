@@ -267,7 +267,7 @@ header.tete{border-bottom:0;position:relative;z-index:20}
  .polaroids{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1rem;padding-bottom:1rem}
  .donnees th,.donnees td{padding:.6rem .7rem}
  .fiche{gap:0}
- .page a[href^="mailto:"],.page a[href^="tel:"],.page p>a:not(.bouton),footer a{display:inline-block;padding-block:.8rem;margin-block:-.8rem}
+ .page a[href^="mailto:"]:not(.bouton),.page a[href^="tel:"],.page p>a:not(.bouton),footer a{display:inline-block;padding-block:.8rem;margin-block:-.8rem}
  footer p{margin:.7rem 0}
  footer a{margin-block:-.4rem}
  .visionneuse .fermer{top:.5rem;right:.5rem;width:46px;height:46px}
@@ -286,6 +286,22 @@ header.tete{border-bottom:0;position:relative;z-index:20}
 }
 @media (pointer:coarse){footer a{display:inline-block;padding-block:.8rem;margin-block:-.4rem}}
 @media (min-width:761px) and (max-width:940px){.menu a{padding-inline:.5rem;font-size:.95rem}}
+.pret{margin:1.2rem 0;padding:1.2rem 1.3rem;border-radius:14px;background:var(--sauge-30);color:var(--blanc);box-shadow:var(--ombre)}
+.pret[hidden]{display:none}.pret h2{margin:0 0 .4rem;color:var(--ocre-90);font-size:1.4rem}.pret p{margin:0}.pret .boutons{margin-top:.9rem}
+.carte-mini{display:block;width:min(100%,360px);margin-inline:auto}.carte-mini svg{display:block;width:100%;height:auto;overflow:visible;transition:transform .3s ease}
+.carte-mini:hover svg{transform:scale(1.03)}.carte-mini path{fill:#B9C594;stroke:var(--creme-95);stroke-width:4;stroke-linejoin:round}.carte-mini .agi{fill:var(--ocre-70)}.carte-mini .patte{fill:var(--sauge-20);stroke:none}.carte-mini .ombre-carte{fill:var(--sauge-30);stroke:none}
+.trois{grid-template-columns:repeat(3,minmax(0,1fr))}.trois li{display:flex;flex-direction:column}.trois .boutons{margin-top:auto;padding-top:1rem}
+.communes{list-style:none;margin:.8rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}.communes li{margin:0;max-width:none}
+.communes a{display:block;padding:.55rem 1rem;border-radius:999px;background:var(--blanc);border:2px solid var(--sauge-90);color:var(--sauge-30);font-weight:700;text-decoration:none}
+.communes a:hover{background:var(--sauge-90)}.communes .agi a{background:var(--ocre-90);border-color:var(--ocre-70);color:var(--sauge-10)}
+.communes+h3{margin-top:1.6rem}.apres{margin-top:1.8rem}
+.bulle a{display:flex;align-items:center;justify-content:center;margin-top:.6rem;padding:.45rem .9rem;border-radius:999px;background:var(--ocre-70);color:var(--sauge-10);font-weight:700;text-decoration:none;cursor:pointer}.bulle a:hover{background:var(--ocre-90)}
+@media (max-width:1000px){.trois{grid-template-columns:minmax(0,1fr)}}
+h1{word-spacing:.1em}
+.centre>.wrap>.boutons{justify-content:center;max-width:none;margin-top:1.8rem}
+.pret .modele{margin:.9rem 0 0;padding:.9rem 1rem;border-radius:10px;background:var(--blanc);color:var(--texte);white-space:pre-line;line-height:1.55}
+.pret .bouton{flex-wrap:nowrap;justify-content:center}.trois li h3{text-align:left}
+@media (max-width:760px){.quatre.trois li{display:flex;align-items:stretch}.quatre.trois .medaillon{align-self:flex-start;margin:0 0 .6rem}.quatre.trois h3,.quatre.trois p{text-align:left}}
 /* page des dons */
 .exemple{margin:0;padding:1.4rem 1.5rem;background:var(--blanc);border:1px solid var(--sauge-90);border-radius:14px;box-shadow:var(--ombre);width:min(100%,430px)}
 .exemple figcaption{font:700 1.15rem/1.2 "Fredoka","Luciole",sans-serif;color:var(--sauge-20);margin-bottom:.6rem}
@@ -300,27 +316,31 @@ header.tete{border-bottom:0;position:relative;z-index:20}
 .carte svg.plan{display:block;width:100%;height:auto;overflow:visible}
 .ombre-carte{fill:var(--sauge-30);opacity:.22;transform:translate(7px,12px)}
 .commune{cursor:pointer;outline:0}
-.commune path{fill:#E4F1DD;stroke:var(--blanc);stroke-width:3;stroke-linejoin:round;transition:fill .25s ease}
+.commune path{fill:#B9C594;stroke:var(--creme-95);stroke-width:3;stroke-linejoin:round;transition:fill .25s ease}
 .commune.active path{fill:var(--ocre-70)}
-.commune:hover path,.commune:focus-visible path,.commune.vue path{fill:#A9CC9C}
+.commune:hover path,.commune:focus-visible path,.commune.vue path{fill:#8FA468}
 .commune.active:hover path,.commune.active:focus-visible path,.commune.active.vue path{fill:var(--ocre-90)}
+.bord{fill:none;stroke:var(--sauge-30);stroke-width:7;stroke-linejoin:round}.carte-mini path.bord{fill:none;stroke:var(--sauge-30);stroke-width:9}
 .cerne{fill:none;stroke:var(--sauge-20);stroke-width:4;stroke-linejoin:round;pointer-events:none}
 .noms{pointer-events:none}
-.noms text{font:700 15px "Luciole",sans-serif;fill:var(--sauge-20);text-anchor:middle;paint-order:stroke;stroke:rgba(228,241,221,.9);stroke-width:3px;stroke-linejoin:round}
+.noms text{font:700 15px "Luciole",sans-serif;fill:var(--sauge-20);text-anchor:middle;paint-order:stroke;stroke:rgba(214,222,190,.9);stroke-width:3px;stroke-linejoin:round}
 .noms .grand text,.noms text.grand{font:700 23px "Fredoka","Luciole",sans-serif}
 .noms text.agit{stroke:rgba(255,222,173,.85)}
 .repere-onde{fill:none;stroke:var(--ocre-40);stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
 .repere-patte{fill:var(--sauge-20)}
 .piste use{fill:var(--sauge-20);opacity:0}
-.bulle{position:absolute;z-index:4;width:max-content;max-width:min(17rem,82%);padding:.8rem 1rem;border-radius:14px;background:var(--sauge-20);color:var(--creme);box-shadow:var(--ombre-haute);font-size:.98rem;line-height:1.4;transform:translate(-50%,calc(-100% - 16px));pointer-events:none}
+.bulle{position:absolute;z-index:4;width:max-content;max-width:min(17rem,82%);padding:.8rem 1rem;border-radius:14px;background:var(--sauge-20);color:var(--creme);box-shadow:var(--ombre-haute);font-size:.98rem;line-height:1.4;transform:translate(-50%,calc(-100% - 11px))}
+.bulle::before{content:"";position:absolute;inset:-14px;z-index:-1}
 .bulle[hidden]{display:none}
 .bulle strong{display:block;font:700 1.15rem/1.2 "Fredoka","Luciole",sans-serif;color:var(--ocre-90);margin-bottom:.2rem}
 .bulle::after{content:"";position:absolute;left:var(--p,50%);top:100%;margin-left:-9px;border:9px solid transparent;border-top-color:var(--sauge-20)}
-.bulle.dessous{transform:translate(-50%,18px)}
+.bulle.gauche{transform:translate(calc(-100% - 11px),-50%)}.bulle.droite{transform:translate(11px,-50%)}
+.bulle.gauche::after,.bulle.droite::after{top:50%;margin:-9px 0 0}.bulle.gauche::after{left:100%;border-color:transparent transparent transparent var(--sauge-20)}.bulle.droite::after{left:auto;right:100%;border-color:transparent var(--sauge-20) transparent transparent}
+.bulle.dessous{transform:translate(-50%,11px)}
 .bulle.dessous::after{top:auto;bottom:100%;border-color:transparent transparent var(--sauge-20)}
 .legende{list-style:none;margin:1.1rem 0 0;padding:0;display:grid;gap:.5rem}
 .legende li{display:flex;align-items:center;gap:.7rem}
-.legende i{flex:none;width:1.5rem;height:1.5rem;border-radius:7px;border:3px solid var(--blanc);background:#CFE5C5;box-shadow:0 0 0 1px var(--sauge-40)}
+.legende i{flex:none;width:1.5rem;height:1.5rem;border-radius:7px;border:3px solid var(--blanc);background:#B9C594;box-shadow:0 0 0 1px var(--sauge-40)}
 .legende .agit i{background:var(--ocre-70)}
 button.bouton{font:700 1rem "Luciole",sans-serif;cursor:pointer}
 .sans-js .visite{display:none}
