@@ -1,19 +1,4 @@
 (function(){
-  var html=document.documentElement, btns=document.querySelectorAll('.langue button');
-  function set(l){
-    html.lang=l;
-    btns.forEach(function(b){b.setAttribute('aria-pressed', b.dataset.lang===l ? 'true':'false');});
-    document.title = document.body.dataset[l==='en'?'titleEn':'titleFr'] || document.title;
-    try{localStorage.setItem('lc-lang',l);}catch(e){}
-  }
-  var p=new URLSearchParams(location.search).get('lang'), s=null;
-  try{s=localStorage.getItem('lc-lang');}catch(e){}
-  var nav=(navigator.language||'fr').slice(0,2);
-  set(p==='en'||p==='fr' ? p : (s || (nav==='fr' ? 'fr' : 'en')));
-  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.lang);});});
-})();
-
-(function(){
   var d=document.querySelector('.visionneuse'); if(!d||!d.showModal) return;
   var im=d.querySelector('img'), lg=d.querySelector('p');
   document.querySelectorAll('.photos a.zoom').forEach(function(a){
@@ -24,4 +9,27 @@
   });
   d.addEventListener('click',function(){ d.close(); });
   d.addEventListener('close',function(){ im.src=''; });
+})();
+
+/* anciennes adresses en ?lang=en : vers la page anglaise */
+if(/[?&]lang=en\b/.test(location.search)&&document.documentElement.lang==='fr'){ var en=document.querySelector('.langue a[lang=en]'); if(en) location.replace(en.href); }
+/* liste des langues : se ferme en touchant ailleurs ou avec Échap */
+(function(){
+  var d=document.querySelector('.langue'); if(!d) return;
+  document.addEventListener('click',function(e){ if(!d.contains(e.target)) d.open=false; });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&d.open){ d.open=false; d.querySelector('summary').focus(); } });
+  d.addEventListener('focusout',function(e){ if(e.relatedTarget&&!d.contains(e.relatedTarget)) d.open=false; });
+  window.addEventListener('pageshow',function(){ d.open=false; });
+})();
+
+/* menu du téléphone */
+(function(){
+  var b=document.querySelector('.ouvrir-menu'), m=document.getElementById('menu'); if(!b||!m) return;
+  function etat(o){ b.setAttribute('aria-expanded',o?'true':'false'); m.classList.toggle('ouvert',o); }
+  function ouvert(){ return b.getAttribute('aria-expanded')==='true'; }
+  b.addEventListener('click',function(){ etat(!ouvert()); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&ouvert()){ etat(false); b.focus(); } });
+  document.addEventListener('click',function(e){ if(ouvert()&&!e.target.closest('header.tete')) etat(false); });
+  document.querySelector('header.tete').addEventListener('focusout',function(e){ if(ouvert()&&e.relatedTarget&&!e.relatedTarget.closest('header.tete')) etat(false); });
+  window.addEventListener('pageshow',function(){ etat(false); });
 })();
